@@ -1,3 +1,11 @@
+const express = require("express");
+const app = express();
+
+app.get("/", (req, res) => res.send("Bot is running!"));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Web server running on port ${PORT}`));
+
 require("dotenv").config();
 
 const { Client, GatewayIntentBits , AttachmentBuilder } = require("discord.js");
@@ -15,22 +23,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GOOGLE_API_KEY,
 });
 
-// async function generateImage(prompt) {
-//   const response = await ai.models.generateContent({
-//     model: "gemini-2.0-flash-preview-image-generation",
-//     contents: prompt,
-//   });
 
-//   for (const part of response.candidates[0].content.parts) {
-//     if (part.text) {
-//       console.log(part.text);
-//     } else if (part.inlineData) {
-//       const imageData = part.inlineData.data;
-//       const buffer = Buffer.from(imageData, "base64");
-//       return buffer;
-//     }
-//   }
-// }
 
 async function generateContent(prompt) {
     
@@ -57,7 +50,7 @@ client.once("ready", () => {
   console.log("Bot is ready !");
 });
 
-// client.on("messageCreate", async (message) => {
+
 //   const isBot = message.author.bot;
 
 //   if (isBot) return;
